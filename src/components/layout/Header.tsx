@@ -37,7 +37,7 @@ export function Header() {
       }}
     >
       <nav className="wrap navbar" aria-label="Main">
-        <Link href="/#top" className="mark" aria-label="Nalin Perera, home" onClick={close}>
+        <Link href="/#top" className="mark" aria-label="np. Nalin Perera, home" onClick={close}>
           np<span>.</span>
         </Link>
         <button
