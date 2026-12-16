@@ -16,9 +16,9 @@ export const experiences: ExperienceEntry[] = [
     startDate: "Oct 2019",
     endDate: "Present",
     description: [
-      "Develop and maintain e-commerce platform serving the luxury fashion market in the GCC region",
+      "Build and maintain the online store for luxury fashion shoppers across the Gulf",
       "Optimize Magento 2 performance with Varnish caching and AWS infrastructure",
-      "Collaborate with cross-functional teams on feature delivery and platform stability",
+      "Work with other teams to ship features and keep the storefront reliable",
     ],
     technologies: ["Magento 2", "PHP", "AWS", "Varnish", "MySQL", "JavaScript"],
   },
@@ -29,7 +29,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: "Oct 2018",
     endDate: "Oct 2019",
     description: [
-      "Led development of PHP-based eCommerce applications with Magento 1 & 2",
+      "Led development of online stores using PHP and Magento 1 and 2",
       "Integrated third-party services and payment gateways with Magento platforms",
     ],
     technologies: ["Magento 1", "Magento 2", "PHP", "MySQL"],
@@ -41,7 +41,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: "Jan 2017",
     endDate: "Oct 2018",
     description: [
-      "Built and maintained Magento-based eCommerce applications",
+      "Built and maintained Magento storefronts",
       "Integrated third-party services with Magento platforms",
     ],
     technologies: ["Magento 1", "Magento 2", "PHP", "MySQL", "JavaScript"],
@@ -53,8 +53,8 @@ export const experiences: ExperienceEntry[] = [
     startDate: "Jun 2016",
     endDate: "Jan 2017",
     description: [
-      "Developed Magento-based eCommerce applications",
-      "Collaborated with team managers on estimations and solutions",
+      "Developed Magento storefronts",
+      "Estimated development work and planned implementations with team leads",
     ],
     technologies: ["Magento", "PHP", "MySQL"],
   },
@@ -65,9 +65,9 @@ export const experiences: ExperienceEntry[] = [
     startDate: "Jan 2016",
     endDate: "Jul 2016",
     description: [
-      "Developed and maintained cutting-edge web-based PHP applications",
+      "Developed and maintained PHP web applications",
       "Provided technical consultation and expertise to project managers",
-      "Wrote clean object-oriented PHP and efficient SQL",
+      "Wrote object-oriented PHP and optimized SQL queries",
     ],
     technologies: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
   },
@@ -79,7 +79,7 @@ export const experiences: ExperienceEntry[] = [
     endDate: "Dec 2015",
     description: [
       "Created web applications using PHP-based CMS platforms (WordPress, Joomla, Drupal)",
-      "Built complex front-end and back-end systems with modern web technologies",
+      "Built both the front end and the back end of client websites",
     ],
     technologies: ["PHP", "WordPress", "Joomla", "Drupal", "jQuery", "MySQL", "SASS"],
   },

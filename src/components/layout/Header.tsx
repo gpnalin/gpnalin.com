@@ -1,72 +1,84 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
+import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
+import { NAV_LINKS } from "@/lib/constants";
+import { Icon } from "@/components/ui/Icons";
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const theme = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // The toggle still works in browsers that block storage.
+  }
+}
 
 export function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const close = () => setOpen(false);
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
-      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <Link
-          href="/"
-          className="font-mono text-lg font-bold text-accent-cyan"
-        >
-          {SITE_CONFIG.name}
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          close();
+          menu.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      <nav className="wrap navbar" aria-label="Main">
+        <Link href="/#top" className="mark" aria-label="Nalin Perera, home" onClick={close}>
+          np<span>.</span>
         </Link>
-
-        {/* Desktop nav */}
-        <ul className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-sm text-foreground-muted transition-colors hover:text-accent-cyan"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile hamburger */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex flex-col gap-1.5 md:hidden"
-          aria-label="Toggle menu"
+          className="mobile-toggle"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          ref={menu}
+          aria-expanded={open}
+          aria-controls="links"
+          onClick={() => setOpen(!open)}
         >
-          <span
-            className={`h-0.5 w-6 bg-foreground transition-transform ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
-          />
-          <span
-            className={`h-0.5 w-6 bg-foreground transition-opacity ${mobileOpen ? "opacity-0" : ""}`}
-          />
-          <span
-            className={`h-0.5 w-6 bg-foreground transition-transform ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
-          />
+          <Icon name={open ? "close" : "menu"} size={25} />
         </button>
-      </nav>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="border-t border-border bg-background md:hidden">
-          <ul className="flex flex-col px-6 py-4">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block py-3 text-foreground-muted transition-colors hover:text-accent-cyan"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div id="links" className="site-links" data-open={open}>
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={close}
+              aria-current={pathname === link.href ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
-      )}
+        <div className="nav-tools">
+          <button className="theme-toggle" type="button" onClick={toggleTheme}>
+            <span className="for-day">
+              <Icon name="moon" />
+              <span className="sr-only">Use dark theme</span>
+            </span>
+            <span className="for-night">
+              <Icon name="sun" />
+              <span className="sr-only">Use light theme</span>
+            </span>
+          </button>
+          <a href="#contact" className="pill outline-pill" onClick={close}>
+            Get in touch <Icon name="upRight" size={16} />
+          </a>
+        </div>
+      </nav>
     </header>
   );
 }

@@ -1,42 +1,45 @@
-import { socialLinks } from "@/data/social";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
+"use client";
+
+import { useEffect, useState } from "react";
+import { Icon } from "@/components/ui/Icons";
+import { SOCIAL_LINKS } from "@/lib/constants";
 
 export function Contact() {
+  const [result, setResult] = useState("");
+  useEffect(() => {
+    if (!result) return;
+    const timer = window.setTimeout(() => setResult(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [result]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(SOCIAL_LINKS.email);
+      setResult("Email copied");
+    } catch {
+      setResult("Select the address to copy it manually.");
+    }
+  }
+
   return (
-    <section className="py-20">
-      <div className="mx-auto max-w-4xl px-6">
-        <ScrollReveal>
-          <SectionHeading id="contact">Contact</SectionHeading>
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <p className="mb-8 text-foreground-muted">
-            Interested in collaborating or have a question? Feel free to reach
-            out.
-          </p>
-
-          <div className="space-y-3 rounded-lg border border-border bg-background-surface p-6 font-mono">
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={
-                  link.href.startsWith("mailto:")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
-                className="group flex items-center gap-2 text-sm transition-colors"
-              >
-                <span className="text-accent-green">$</span>
-                <span className="text-foreground-muted group-hover:text-accent-cyan">
-                  {link.command}
-                </span>
-              </a>
-            ))}
-          </div>
-        </ScrollReveal>
+    <section className="spread contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <div>
+        <div className="email">
+          <a href={`mailto:${SOCIAL_LINKS.email}`}>{SOCIAL_LINKS.email}</a>
+          <button className="circle" aria-label="Copy email address" type="button" onClick={copy}>
+            <Icon name={result === "Email copied" ? "check" : "copy"} size={18} />
+          </button>
+        </div>
+        <p role="status">{result}</p>
+        <div className="contact-links">
+          <a href={SOCIAL_LINKS.github}>
+            GitHub <Icon name="upRight" size={16} />
+          </a>
+          <a href={SOCIAL_LINKS.linkedin}>
+            LinkedIn <Icon name="upRight" size={16} />
+          </a>
+        </div>
       </div>
     </section>
   );

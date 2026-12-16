@@ -1,48 +1,39 @@
-import Link from "next/link";
-import { Terminal } from "@/components/ui/Terminal";
-import { TerminalTyping } from "./TerminalTyping";
+import { Icon } from "@/components/ui/Icons";
+import { SOCIAL_LINKS } from "@/lib/constants";
+import { Skyline } from "./Skyline";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden">
-      {/* Background grid pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0,229,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.3) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      <div className="relative mx-auto w-full max-w-3xl px-6 py-20">
-        <Terminal>
-          <TerminalTyping />
-        </Terminal>
-
-        <div className="mt-8 text-center">
-          <p className="text-lg text-foreground-muted">
-            Building scalable e-commerce solutions with{" "}
-            <span className="text-accent-cyan">Magento</span>,{" "}
-            <span className="text-accent-green">PHP</span>, and{" "}
-            <span className="text-accent-purple">AWS</span>.
-          </p>
-          <div className="mt-6 flex justify-center gap-4">
-            <a
-              href="#experience"
-              className="rounded-lg border border-accent-cyan bg-accent-cyan/10 px-6 py-2.5 font-mono text-sm text-accent-cyan transition-colors hover:bg-accent-cyan/20"
-            >
-              View My Work
-            </a>
-            <Link
-              href="/blog"
-              className="rounded-lg border border-border px-6 py-2.5 font-mono text-sm text-foreground-muted transition-colors hover:border-accent-cyan hover:text-accent-cyan"
-            >
-              Read Blog
-            </Link>
-          </div>
+    <section className="hero" aria-labelledby="name">
+      <div className="intro">
+        <h1 id="name">
+          Nalin Perera<span>.</span>
+        </h1>
+        <p className="role">Senior Magento Developer</p>
+        <p className="bio">
+          I build fast e‑commerce platforms with Magento, PHP and AWS.
+          <br />
+          Currently at <a href="https://www.ounass.ae/">Ounass</a> in Dubai.
+        </p>
+        <div className="print-only print-links">
+          Dubai, UAE
+          <a href={`mailto:${SOCIAL_LINKS.email}`}>{SOCIAL_LINKS.email}</a>
+          <a href="https://gpnalin.com">gpnalin.com</a>
+          <a href={SOCIAL_LINKS.linkedin}>linkedin.com/in/gpnalin</a>
+        </div>
+        <div className="actions">
+          <a className="pill filled" href="#experience">
+            View experience <Icon name="down" size={18} />
+          </a>
+          <a className="circle" href={SOCIAL_LINKS.github} aria-label="GitHub">
+            <Icon name="github" size={21} />
+          </a>
+          <a className="circle" href={SOCIAL_LINKS.linkedin} aria-label="LinkedIn">
+            <Icon name="linkedin" />
+          </a>
         </div>
       </div>
+      <Skyline />
     </section>
   );
 }

@@ -1,69 +1,14 @@
-export interface SkillCategory {
-  name: string;
-  icon: string;
-  skills: { name: string; primary: boolean }[];
-}
-
-export const skillCategories: SkillCategory[] = [
+export const skillCategories = [
   {
-    name: "E-Commerce",
-    icon: "🛒",
-    skills: [
-      { name: "Magento 2", primary: true },
-      { name: "Magento 1", primary: true },
-      { name: "E-Commerce Architecture", primary: false },
-      { name: "Payment Integration", primary: false },
-    ],
+    name: "Commerce",
+    skills: ["Magento 2", "Magento 1", "E-commerce architecture", "Payment integration"],
   },
+  { name: "Backend", skills: ["PHP", "MySQL", "OOP", "REST APIs", "SQL"] },
+  { name: "Cloud and DevOps", skills: ["AWS", "Varnish", "Git", "CI/CD"] },
+  { name: "Frontend", skills: ["JavaScript", "HTML5", "CSS3", "Sass", "jQuery", "AJAX"] },
+  { name: "CMS", skills: ["WordPress", "Drupal", "Joomla"] },
   {
-    name: "Backend",
-    icon: "⚙️",
-    skills: [
-      { name: "PHP", primary: true },
-      { name: "MySQL", primary: true },
-      { name: "OOP", primary: true },
-      { name: "REST APIs", primary: false },
-      { name: "SQL", primary: false },
-    ],
-  },
-  {
-    name: "Cloud & DevOps",
-    icon: "☁️",
-    skills: [
-      { name: "AWS", primary: true },
-      { name: "Varnish", primary: true },
-      { name: "Git", primary: true },
-      { name: "CI/CD", primary: false },
-    ],
-  },
-  {
-    name: "Frontend",
-    icon: "🎨",
-    skills: [
-      { name: "JavaScript", primary: true },
-      { name: "HTML5", primary: true },
-      { name: "CSS3 / SASS", primary: true },
-      { name: "jQuery", primary: false },
-      { name: "AJAX", primary: false },
-    ],
-  },
-  {
-    name: "CMS",
-    icon: "📝",
-    skills: [
-      { name: "WordPress", primary: true },
-      { name: "Drupal", primary: false },
-      { name: "Joomla", primary: false },
-    ],
-  },
-  {
-    name: "SEO & Marketing",
-    icon: "📈",
-    skills: [
-      { name: "Technical SEO", primary: true },
-      { name: "Google Analytics", primary: true },
-      { name: "Google AdWords", primary: false },
-      { name: "Social Media", primary: false },
-    ],
+    name: "SEO and marketing",
+    skills: ["Technical SEO", "Google Analytics", "Google AdWords", "Social media"],
   },
 ];

@@ -1,0 +1,234 @@
+.archive,
+.missing {
+  padding-block: clamp(64px, 8vw, 128px);
+  min-height: 60vh;
+}
+.archive {
+  display: grid;
+  grid-template-columns: 35% 65%;
+}
+.archive h1,
+.missing h1 {
+  font-size: clamp(4.2rem, 7.2vw, 7rem);
+}
+.post-link {
+  display: block;
+  position: relative;
+  padding: 2.3rem 3.5rem 2.3rem 0;
+}
+.post-link:first-child {
+  padding-top: 0.5rem;
+}
+.post-link:last-child {
+  padding-bottom: 0;
+}
+.post-link h2 {
+  margin: 0.7rem 0;
+  font-size: clamp(2rem, 2.9vw, 2.95rem);
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+.post-link svg {
+  position: absolute;
+  right: 0;
+  top: 4.55rem;
+}
+.post-link:first-child svg {
+  top: 2.75rem;
+}
+.post-link:hover {
+  color: var(--accent-text);
+}
+.post-meta,
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.byline {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.excerpt {
+  color: var(--muted);
+  max-width: 59ch;
+  line-height: 1.6;
+  font-size: 1.03rem;
+}
+
+.reading {
+  max-width: 720px;
+  padding-block: clamp(36px, 5vw, 80px) 6rem;
+}
+.reading .more:first-of-type {
+  margin: 0 0 2rem;
+}
+.reading .more:last-child {
+  margin-top: 3.5rem;
+}
+.reading header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.reading h1 {
+  font-size: clamp(3rem, 5.7vw, 5rem);
+  text-wrap: balance;
+  line-height: 1.02;
+  margin-bottom: 1.8rem;
+}
+.story {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  letter-spacing: -0.007em;
+}
+.story > h2 {
+  font-size: clamp(2.1rem, 4vw, 2.9rem);
+  margin: 2.8rem 0 1.2rem;
+  letter-spacing: -0.022em;
+  line-height: 1.14;
+}
+.story > h3 {
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 1.75rem;
+}
+.story > p,
+.story > ul,
+.story > ol,
+.story > blockquote {
+  margin-block: 1.2rem;
+}
+.story :is(p, li) {
+  overflow-wrap: anywhere;
+}
+.story > ul {
+  list-style: disc;
+}
+.story > ol {
+  list-style: decimal;
+}
+.story :is(ul, ol) {
+  padding-left: 1.25em;
+}
+.story li {
+  margin-block: 0.6rem;
+}
+.story li::marker {
+  color: var(--accent-text);
+}
+.story strong {
+  font-weight: 650;
+}
+.story a {
+  text-decoration: underline;
+  color: var(--accent-text);
+}
+.story code {
+  font-family: var(--mono);
+}
+.story :not(pre) > code:not([data-language]),
+.story :is(p, li) code {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-radius: 0.2rem;
+  font-size: 0.86em;
+  padding: 0.12em 0.26em;
+}
+.story > figure[data-rehype-pretty-code-figure] {
+  margin-block: 1.6rem;
+}
+.code-block {
+  border-radius: 0.65rem;
+  background: #141618;
+  color: #f8f8f6;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.code-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 1rem 0.2rem 1.3rem;
+  color: #d5d6d9;
+  font-size: 0.82rem;
+}
+.code-tools button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  margin-left: auto;
+}
+.code-tools button:hover {
+  color: #ff9b74;
+}
+.code-tools button:focus-visible,
+.code-block pre:focus-visible {
+  outline-color: #ff9b74;
+}
+.code-block pre {
+  overflow-x: auto;
+  padding: 0 1.3rem 1.35rem;
+  scrollbar-color: #636659 #141618;
+  letter-spacing: 0;
+}
+.code-block [data-line] {
+  display: inline;
+}
+@media (max-width: 850px) {
+  .archive {
+    display: block;
+  }
+  .archive > div:first-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2.6rem;
+  }
+}
+@media (max-width: 700px) {
+  .post-link {
+    padding: 1.7rem 0;
+  }
+  .post-link h2 {
+    font-size: 2rem;
+    margin-top: 1rem;
+  }
+  .post-link svg {
+    width: 19px;
+    top: 1.7rem;
+  }
+  .post-link:first-child svg {
+    top: 0.5rem;
+  }
+  .post-meta,
+  .byline {
+    font-size: 0.83rem;
+  }
+  .byline {
+    gap: 0.5rem;
+  }
+  .excerpt {
+    font-size: 0.99rem;
+  }
+  .story {
+    font-size: 1.06rem;
+  }
+  .story > h2 {
+    margin-top: 2rem;
+  }
+  .code-block {
+    font-size: 0.84rem;
+  }
+  .code-block pre {
+    padding-inline: 1rem;
+  }
+  .reading {
+    padding-bottom: 3.2rem;
+  }
+}

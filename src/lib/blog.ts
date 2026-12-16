@@ -18,7 +18,7 @@ export function getAllPosts(): Post[] {
       const slug = file.replace(/\.mdx$/, "");
       return getPostBySlug(slug);
     })
-    .filter((post): post is Post => post !== null && post.frontmatter.published)
+    .filter((post): post is Post => post !== null)
     .sort(
       (a, b) =>
         new Date(b.frontmatter.date).getTime() -
@@ -29,6 +29,7 @@ export function getAllPosts(): Post[] {
 }
 
 export function getPostBySlug(slug: string): Post | null {
+  if (path.basename(slug) !== slug) return null;
   const filePath = path.join(BLOG_DIR, `${slug}.mdx`);
 
   if (!fs.existsSync(filePath)) return null;
@@ -36,6 +37,7 @@ export function getPostBySlug(slug: string): Post | null {
   const fileContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(fileContent);
   const frontmatter = data as PostFrontmatter;
+  if (frontmatter.published !== true) return null;
   const stats = readingTime(content);
 
   return {

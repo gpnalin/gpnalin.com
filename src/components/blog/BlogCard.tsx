@@ -1,36 +1,32 @@
 import Link from "next/link";
 import type { Post } from "@/types/blog";
+import { Icon } from "@/components/ui/Icons";
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export function PostMeta({ post }: { post: Post }) {
+  const { date } = post.frontmatter;
+  return (
+    <p className="post-meta">
+      <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
+      <span aria-hidden="true">·</span> {post.readingTime} min read
+    </p>
+  );
+}
 
 export function BlogCard({ post }: { post: Post }) {
+  const { title, excerpt } = post.frontmatter;
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className="group block rounded-lg border border-border bg-background-surface p-6 transition-colors hover:border-accent-cyan/50"
-    >
-      <div className="flex flex-wrap gap-2 mb-3">
-        {post.frontmatter.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded bg-accent-purple/10 px-2 py-0.5 font-mono text-[10px] text-accent-purple"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <h2 className="text-lg font-semibold text-foreground group-hover:text-accent-cyan transition-colors">
-        {post.frontmatter.title}
-      </h2>
-
-      <p className="mt-2 text-sm text-foreground-muted line-clamp-2">
-        {post.frontmatter.excerpt}
-      </p>
-
-      <div className="mt-4 flex gap-3 font-mono text-xs text-foreground-subtle">
-        <span>{post.frontmatter.date}</span>
-        <span>&middot;</span>
-        <span>{post.readingTime} min read</span>
-      </div>
+    <Link className="post-link" href={`/blog/${post.slug}`}>
+      <PostMeta post={post} />
+      <h2>{title.replaceAll("Magento 2", "Magento 2")}</h2>
+      <p className="excerpt">{excerpt}</p>
+      <Icon name="upRight" size={24} />
     </Link>
   );
 }

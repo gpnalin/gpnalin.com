@@ -1,0 +1,161 @@
+.demo {
+  color: var(--ink);
+  background: var(--paper);
+  margin: 2.25rem 0;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.caption,
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.caption {
+  justify-content: space-between;
+  font: clamp(1.45rem, 7.25vw, 1.75rem)/1.15 var(--serif);
+}
+
+.path,
+.result {
+  color: var(--muted);
+  font: 0.8125rem/1.5 var(--mono);
+}
+
+.diagram {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  margin: 1.875rem 0 1.5rem;
+}
+
+.node {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.node svg {
+  display: block;
+  margin: 0 auto 0.4rem;
+  width: 3.5rem;
+  height: 2.5rem;
+  background: var(--paper);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route {
+  position: absolute;
+  inset: 1.25rem calc(100% / 6) auto;
+  border-top: 1px solid var(--ink);
+}
+
+.diagram[data-hit="true"] .node:last-child {
+  color: var(--muted);
+}
+
+.diagram[data-hit="true"] .route {
+  right: 50%;
+}
+
+.diagram[data-hit="true"] .route::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: -1px;
+  width: 100%;
+  border-top: 1px dashed var(--muted);
+}
+
+.packet {
+  position: absolute;
+  left: 0;
+  width: 0.625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  animation: roundTrip 1.4s ease-in-out;
+}
+
+.diagram[data-hit="true"] .packet {
+  animation-duration: 0.85s;
+}
+
+@keyframes roundTrip {
+  0%,
+  100% {
+    left: 0;
+  }
+  50% {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet {
+    display: none;
+  }
+}
+
+.status {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.result {
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-right: 0.75rem;
+  white-space: nowrap;
+}
+
+.controls {
+  margin-top: 1.25rem;
+  justify-content: center;
+}
+
+.controls button {
+  cursor: pointer;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.controls button:first-child {
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 2rem;
+  padding: 0.5rem 1.125rem;
+}
+
+.controls button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.controls button:focus-visible {
+  outline: solid 2px var(--accent-text);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .controls button:first-child:hover {
+    background: var(--accent-text);
+  }
+
+  .controls button[aria-disabled="false"]:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}

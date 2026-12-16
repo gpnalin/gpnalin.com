@@ -1,95 +1,82 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { MdxContent } from "@/components/blog/MdxContent";
+import { PostMeta } from "@/components/blog/BlogCard";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Icon } from "@/components/ui/Icons";
 import { SITE_CONFIG } from "@/lib/constants";
-import Link from "next/link";
 
-export async function generateStaticParams() {
-  const posts = getAllPosts();
-  return posts.map((post) => ({ slug: post.slug }));
+type ArticleProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllPosts().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const post = getPostBySlug(slug);
-  if (!post) return {};
-
-  return {
-    title: post.frontmatter.title,
-    description: post.frontmatter.excerpt,
-    openGraph: {
-      title: post.frontmatter.title,
-      description: post.frontmatter.excerpt,
-      type: "article",
-      publishedTime: post.frontmatter.date,
-      tags: post.frontmatter.tags,
-    },
-  };
-}
-
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const { title, excerpt, date, tags } = post.frontmatter;
+  const url = `/blog/${slug}`;
+  return {
+    title,
+    description: excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      url,
+      title,
+      description: excerpt,
+      type: "article",
+      publishedTime: date,
+      tags,
+      images: [{ url: SITE_CONFIG.ogImage, width: 1200, height: 630 }],
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: ArticleProps) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) notFound();
+
+  const { title, excerpt, tags, date } = post.frontmatter;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: post.frontmatter.title,
-    datePublished: post.frontmatter.date,
-    author: { "@type": "Person", name: SITE_CONFIG.name },
-    description: post.frontmatter.excerpt,
-    keywords: post.frontmatter.tags.join(", "),
+    headline: title,
+    datePublished: date,
+    author: { "@type": "Person", name: SITE_CONFIG.name, url: SITE_CONFIG.url },
+    description: excerpt,
+    keywords: tags.join(", "),
+    image: new URL(SITE_CONFIG.ogImage, SITE_CONFIG.url).href,
   };
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20">
+    <main className="wrap reading" id="main">
       <JsonLd data={articleJsonLd} />
-
-      <Link
-        href="/blog"
-        className="mb-8 inline-flex items-center gap-1 font-mono text-sm text-foreground-subtle transition-colors hover:text-accent-cyan"
-      >
-        &larr; Back to blog
+      <Link className="more" href="/blog">
+        <Icon name="left" size={16} /> All writing
       </Link>
-
       <article>
-        <header className="mb-10">
-          <div className="mb-4 flex flex-wrap gap-2">
-            {post.frontmatter.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded bg-accent-purple/10 px-2 py-0.5 font-mono text-[10px] text-accent-purple"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
-            {post.frontmatter.title}
-          </h1>
-          <div className="mt-4 flex gap-3 font-mono text-sm text-foreground-subtle">
-            <time dateTime={post.frontmatter.date}>
-              {post.frontmatter.date}
-            </time>
-            <span>&middot;</span>
-            <span>{post.readingTime} min read</span>
+        <header>
+          <h1>{title.replaceAll("Magento 2", "Magento 2")}</h1>
+          <div className="byline">
+            <PostMeta post={post} />
+            <span>{tags.join(" / ")}</span>
           </div>
         </header>
-
-        <div className="prose prose-invert max-w-none">
+        <div className="story">
           <MdxContent source={post.content} />
         </div>
       </article>
+      <Link href="/blog" className="more">
+        <Icon name="left" size={16} /> All writing
+      </Link>
     </main>
   );
 }
