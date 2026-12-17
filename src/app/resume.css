@@ -29,7 +29,8 @@
       #writing,
       .expand-mark,
       .duties,
-      .about-copy p:not(:last-of-type)
+      .about-copy,
+      .team-result svg
     ) {
     display: none;
   }
@@ -68,10 +69,11 @@
   }
   .spread {
     display: block;
-    padding: 12pt 0;
+    padding: 10pt 0;
   }
   .spread > div > h2,
   .spread > h2,
+  h2.print-only,
   .print-only h2 {
     font-size: 22pt;
     letter-spacing: -0.02em;
@@ -83,10 +85,13 @@
   #about > h2 {
     display: none;
   }
-  .about-copy {
-    padding: 0;
+  .team-result {
+    display: block;
+    max-width: none;
+    line-height: inherit;
+    margin-bottom: 10pt;
   }
-  .about-copy p:last-of-type {
+  .about-details p {
     font-size: 10pt;
     margin: 0;
     line-height: 1.4;
@@ -99,8 +104,8 @@
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: baseline;
-    gap: 3pt 8pt;
-    padding: 8pt 0;
+    gap: 2pt 8pt;
+    padding: 5.5pt 0;
   }
   .position {
     display: block;
@@ -122,6 +127,6 @@
     color: var(--muted);
   }
   .print-only h2 + h2 {
-    margin-top: 12pt;
+    margin-top: 10pt;
   }
 }

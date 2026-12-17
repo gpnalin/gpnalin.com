@@ -327,7 +327,9 @@ h2 {
 .about-copy {
   padding-top: 0.3rem;
 }
-.about-copy p {
+.about-copy p,
+.about-details p {
+  text-wrap: pretty;
   max-width: 64ch;
   font-size: clamp(1.05rem, 1.33vw, 1.23rem);
   letter-spacing: -0.012em;
@@ -338,11 +340,40 @@ h2 {
   margin-top: 1.25rem;
 }
 .about-copy p:first-child {
+  text-wrap: balance;
   font-size: clamp(1.34rem, 1.94vw, 1.88rem);
   line-height: 1.45;
   color: var(--ink);
   letter-spacing: -0.03em;
   max-width: 47ch;
+}
+.team-result {
+  max-width: min(78%, 29ch);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.team-result svg {
+  color: var(--accent-text);
+  margin-bottom: 0.85rem;
+}
+.team-result strong {
+  white-space: nowrap;
+  font-weight: 650;
+}
+@media screen and (width > 850px) {
+  #about {
+    grid-template-rows: auto 1fr auto;
+  }
+  .about-copy {
+    grid-area: 1 / 2 / 3;
+  }
+  .team-result {
+    grid-row: 2 / 4;
+    margin-top: 2.5rem;
+  }
+  .about-details {
+    margin-top: 1.25rem;
+  }
 }
 summary {
   list-style: none;
@@ -561,6 +592,16 @@ details[open] .expand-mark::after {
   }
   .about-copy {
     padding-top: 0;
+  }
+  .team-result {
+    max-width: 62ch;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .team-result svg {
+    flex: none;
+    margin: 0;
   }
 }
 @media (max-width: 700px) {
