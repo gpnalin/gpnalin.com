@@ -35,8 +35,12 @@ export function About() {
         </h3>
         <ul>
           <li>
-            <strong>Rockstar Award</strong>
-            <span>Ounass’s 10th anniversary, 2026</span>
+            <strong>Rockstar of the Year 2021–22</strong>
+            <span>Ounass</span>
+          </li>
+          <li>
+            <strong>Quarterly Rockstar, Q2 2021–22</strong>
+            <span>Ounass</span>
           </li>
           <li>
             <strong>1st place &amp; Audience Award</strong>

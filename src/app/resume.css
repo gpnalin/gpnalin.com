@@ -7,6 +7,10 @@
   @page {
     margin: 11mm 15mm;
   }
+  :root:has(body .hero) {
+    color-scheme: light;
+    background: white;
+  }
   body:has(.hero) {
     --ink: #191a17;
     --paper: white;
@@ -19,6 +23,7 @@
   }
   body:has(.hero)
     :is(
+      .skip,
       .site-header,
       footer,
       .actions,
@@ -44,7 +49,7 @@
   }
   .hero {
     display: block;
-    padding: 0 0 14pt;
+    padding: 0 0 10pt;
   }
   .intro {
     display: grid;
@@ -69,7 +74,7 @@
   }
   .spread {
     display: block;
-    padding: 10pt 0;
+    padding: 8pt 0;
   }
   .spread > div > h2,
   .spread > h2,
@@ -81,6 +86,7 @@
   }
   #about {
     order: 1;
+    padding-bottom: 0;
   }
   #about > h2 {
     display: none;
@@ -115,7 +121,7 @@
     grid-template-columns: 1fr auto;
     align-items: baseline;
     gap: 2pt 8pt;
-    padding: 5.5pt 0;
+    padding: 5pt 0;
   }
   .position {
     display: block;
