@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/Icons";
+import { skillCategories } from "@/data/skills";
 import { Skills } from "./Skills";
 
 export function About() {
@@ -7,27 +8,52 @@ export function About() {
       <h2 id="about-title">About me</h2>
       <div className="about-copy">
         <p>
-          I build backend services with Node.js and Express. I use AI agents to write and review code.
+          I started in SEO in Colombo in 2012. Back then, my job was to help people find a store.
+          These days, I work on what happens after they click.
         </p>
         <p>
-          I started in SEO in Colombo in 2012, helping people find online stores. Since joining
-          Ounass in Dubai in 2019, I’ve worked on what happens after the click, keeping our Magento
-          storefront fast with Varnish and AWS.
+          I joined the Ounass team at Al Tayer in Dubai in 2019. As a senior backend developer,
+          I help keep our luxury storefront fast, secure and easy to run. I work mainly on Adobe
+          Commerce (Magento 2), along with our Node.js services and the Cloudflare Worker in
+          front of them.
+        </p>
+        <p>
+          I like turning ideas into working products quickly. At the first Ounass AI Hackathon
+          in 2025, my team built <strong>StyleGen</strong>. It’s now in production, generating
+          studio images of models wearing styled outfits.
+        </p>
+        <p>
+          Which VIP clients should a personal shopper contact first? That’s the question my
+          team tackled at the second hackathon in 2026. We built <strong>PSClientelling</strong>,
+          an AI agent that ranks clients for outreach and curates lookbooks.
         </p>
       </div>
-      <aside className="team-result" aria-label="Team achievements">
-        <Icon name="trophy" size={32} />
-        <h2 className="print-only">Team achievements</h2>
-        <p>
-          My team took <strong>first place</strong> at the inaugural Ounass Hackathon and{" "}
-          <strong>third place</strong> at the second.
-        </p>
+      <aside className="awards" aria-labelledby="awards-title">
+        <h3 id="awards-title">
+          <Icon name="trophy" size={23} />
+          Awards &amp; recognition
+        </h3>
+        <ul>
+          <li>
+            <strong>Rockstar Award</strong>
+            <span>Ounass’s 10th anniversary, 2026</span>
+          </li>
+          <li>
+            <strong>1st place &amp; Audience Award</strong>
+            <span>StyleGen, Ounass AI Hackathon 2025</span>
+            <small className="print-only"> (team project, now in production)</small>
+          </li>
+          <li>
+            <strong>3rd place</strong>
+            <span>PSClientelling, Ounass AI Hackathon 2026</span>
+            <small className="print-only"> (team project)</small>
+          </li>
+        </ul>
       </aside>
       <div className="about-details">
         <div className="print-only">
           <h2>Skills</h2>
-          Node.js, Express, JavaScript, AI-assisted coding, agentic development, Magento 1 &amp; 2,
-          PHP, MySQL, AWS, Varnish, REST APIs, Git, CI/CD and technical SEO
+          {skillCategories.flatMap(({ skills }) => skills).join(", ")}
           <h2>Education</h2>
         </div>
         <p>

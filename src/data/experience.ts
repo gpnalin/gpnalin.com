@@ -1,3 +1,5 @@
+import { CURRENT_ROLE } from "@/lib/constants";
+
 export interface ExperienceEntry {
   company: string;
   role: string;
@@ -10,17 +12,17 @@ export interface ExperienceEntry {
 
 export const experiences: ExperienceEntry[] = [
   {
-    company: "Ounass",
-    role: "Magento Developer",
+    company: "Ounass (Al Tayer)",
+    role: CURRENT_ROLE,
     location: "Dubai, UAE",
     startDate: "Oct 2019",
     endDate: "Present",
     description: [
-      "Build and maintain the online store for luxury fashion shoppers across the Gulf",
-      "Optimize Magento 2 performance with Varnish caching and AWS infrastructure",
-      "Work with other teams to ship features and keep the storefront reliable",
+      "Build and maintain Adobe Commerce and Node.js services for luxury shoppers across the Gulf",
+      "Tune Magento caching and the Cloudflare Worker to keep the storefront fast and secure",
+      "Use AI coding agents to write and review code",
     ],
-    technologies: ["Magento 2", "PHP", "AWS", "Varnish", "MySQL", "JavaScript"],
+    technologies: ["Magento 2", "PHP", "Node.js", "TypeScript", "Express", "Cloudflare Workers"],
   },
   {
     company: "Netstarter (A Salmat Company)",

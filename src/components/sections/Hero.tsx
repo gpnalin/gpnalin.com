@@ -1,5 +1,5 @@
 import { Icon } from "@/components/ui/Icons";
-import { SOCIAL_LINKS } from "@/lib/constants";
+import { CURRENT_ROLE, SOCIAL_LINKS } from "@/lib/constants";
 import { Skyline } from "./Skyline";
 
 export function Hero() {
@@ -9,11 +9,10 @@ export function Hero() {
         <h1 id="name">
           Nalin Perera<span>.</span>
         </h1>
-        <p className="role">Senior Magento Developer</p>
+        <p className="role">{CURRENT_ROLE}</p>
         <p className="bio">
-          I build fast e‑commerce platforms with Magento, PHP and AWS.
-          <br />
-          Currently at <a href="https://www.ounass.ae/">Ounass</a> in Dubai.
+          I build the systems behind <a href="https://www.ounass.ae/">Ounass</a> in Dubai
+          with Adobe Commerce and Node.js.
         </p>
         <div className="print-only print-links">
           Dubai, UAE

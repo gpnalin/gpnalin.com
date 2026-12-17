@@ -347,18 +347,37 @@ h2 {
   letter-spacing: -0.03em;
   max-width: 47ch;
 }
-.team-result {
-  max-width: min(78%, 29ch);
-  line-height: 1.55;
+.about-copy strong,
+.awards strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.awards {
+  max-width: min(85%, 32ch);
+  line-height: 1.5;
+}
+.awards h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+.awards svg {
+  flex: none;
+  color: var(--accent-text);
+}
+.awards li {
+  padding-top: 1.2rem;
   text-wrap: balance;
 }
-.team-result svg {
-  color: var(--accent-text);
-  margin-bottom: 0.85rem;
-}
-.team-result strong {
-  white-space: nowrap;
-  font-weight: 650;
+.awards span {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-wrap: balance;
 }
 @media screen and (width > 850px) {
   #about {
@@ -367,7 +386,7 @@ h2 {
   .about-copy {
     grid-area: 1 / 2 / 3;
   }
-  .team-result {
+  .awards {
     grid-row: 2 / 4;
     margin-top: 2.5rem;
   }
@@ -593,15 +612,8 @@ details[open] .expand-mark::after {
   .about-copy {
     padding-top: 0;
   }
-  .team-result {
-    max-width: 62ch;
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-  .team-result svg {
-    flex: none;
-    margin: 0;
+  .awards {
+    max-width: none;
   }
 }
 @media (max-width: 700px) {

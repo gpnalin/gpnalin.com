@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
+import { CURRENT_ROLE, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import "./globals.css";
 import "./resume.css";
 
@@ -54,7 +54,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_CONFIG.name,
-  jobTitle: "Magento Developer",
+  jobTitle: CURRENT_ROLE,
   worksFor: { "@type": "Organization", name: "Ounass" },
   url: SITE_CONFIG.url,
   sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],

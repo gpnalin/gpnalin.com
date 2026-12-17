@@ -5,7 +5,7 @@
 /* The home page doubles as a one-page résumé, regardless of open disclosures. */
 @media print {
   @page {
-    margin: 14mm 15mm;
+    margin: 11mm 15mm;
   }
   body:has(.hero) {
     --ink: #191a17;
@@ -15,7 +15,7 @@
     color-scheme: light;
     print-color-adjust: exact;
     font-size: 10pt;
-    line-height: 1.4;
+    line-height: 1.32;
   }
   body:has(.hero)
     :is(
@@ -30,7 +30,7 @@
       .expand-mark,
       .duties,
       .about-copy,
-      .team-result svg
+      .awards svg
     ) {
     display: none;
   }
@@ -73,9 +73,9 @@
   }
   .spread > div > h2,
   .spread > h2,
-  h2.print-only,
+  .awards h3,
   .print-only h2 {
-    font-size: 22pt;
+    font: 400 21pt/1.04 var(--serif);
     letter-spacing: -0.02em;
     margin-bottom: 6pt;
   }
@@ -85,16 +85,26 @@
   #about > h2 {
     display: none;
   }
-  .team-result {
-    display: block;
+  .awards {
     max-width: none;
     line-height: inherit;
     margin-bottom: 10pt;
   }
+  .awards li {
+    padding: 0;
+  }
+  .awards span,
+  .awards small {
+    display: inline;
+    font-size: inherit;
+  }
+  .awards span::before {
+    content: " · ";
+  }
   .about-details p {
     font-size: 10pt;
     margin: 0;
-    line-height: 1.4;
+    line-height: inherit;
     max-width: none;
   }
   .positions details {

@@ -1,8 +1,10 @@
+export const CURRENT_ROLE = "Senior Backend Developer";
+
 export const SITE_CONFIG = {
   name: "Nalin Perera",
-  title: "Nalin Perera | Senior Magento Developer in Dubai",
+  title: `Nalin Perera | ${CURRENT_ROLE} in Dubai`,
   description:
-    "I build e-commerce platforms at Ounass in Dubai. Explore my work and writing on Magento, PHP, Varnish and AWS.",
+    "I’m Nalin Perera, a senior backend developer at Ounass in Dubai. I work on Adobe Commerce (Magento 2), Node.js services and Cloudflare Workers.",
   url: "https://gpnalin.com",
   ogImage: "/images/og-default.png",
 } as const;
